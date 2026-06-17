@@ -1,0 +1,46 @@
+# OPT Report PDF parsing configuration
+# Controls structural markers used to identify sections within Logikal OPT Report PDFs.
+# Read by opt_report_parser.py — change values here rather than in Python code.
+
+address_extraction:
+  # Line content that signals the end of the address block (start of position table)
+  position_start_keywords:
+    - "Position:"
+    - "Model:"
+    - "Quantity:"
+    - "System:"
+  # Line content to skip entirely during address extraction
+  skip_keywords:
+    - "Project Name:"
+    - "Person in Charge:"
+    - "Position Drawing"
+
+quotation_parsing:
+  # Words whose presence in a bold/phase-header candidate means it is NOT a phase header.
+  # Catches column headers ("Position", "Quantity"), totals ("Total", "Grand"), and
+  # page metadata ("Page", "Date", "Quotation") that appear bold in the Logikal PDF.
+  skip_words:
+    - "Position"
+    - "Positions"
+    - "Total"
+    - "Project"
+    - "Date"
+    - "Grand"
+    - "Quotation"
+    - "Page"
+    - "Net"
+    - "VAT"
+    - "Price"
+  # Field prefixes on the Quotation page — a continuation line must NOT start with these.
+  # "POSITION" catches the column-header row that always follows the company name block.
+  quotation_field_prefixes:
+    - "DATE:"
+    - "PERSON IN CHARGE:"
+    - "QUOTATION NO:"
+    - "REFERENCE:"
+    - "CURRENCY:"
+    - "PAYMENT TERMS:"
+    - "VAT:"
+    - "PROJECT:"
+    - "QUOTATION"
+    - "POSITION"

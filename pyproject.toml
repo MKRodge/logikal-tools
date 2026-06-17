@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logikal-tools"
+version = "0.1.0"
+description = "Python parsers for Orgadata Logikal file formats (OPT PDF, Material Analysis, proforma, cut optimisation)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Mark Rodgers", email = "mark.rodgersux@gmail.com"}]
+requires-python = ">=3.10"
+keywords = ["logikal", "orgadata", "fenestration", "aluminium", "parser", "pdf"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "pdfplumber>=0.10.0",
+    "openpyxl>=3.0.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+slave-detection = [
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+"Source" = "https://github.com/markrodgersux/logikal-tools"
+"Bug Tracker" = "https://github.com/markrodgersux/logikal-tools/issues"
+
+[tool.pytest.ini_options]
+addopts = "-p no:qt"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["logikal_tools*"]
+
+[tool.setuptools.package-data]
+"logikal_tools" = ["parsing_config.yaml"]
+"logikal_tools.proforma" = ["templates/*.png"]
