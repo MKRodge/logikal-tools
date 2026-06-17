@@ -36,8 +36,8 @@ dev = [
 ]
 
 [project.urls]
-"Source" = "https://github.com/markrodgersux/logikal-tools"
-"Bug Tracker" = "https://github.com/markrodgersux/logikal-tools/issues"
+"Source" = "https://github.com/MKRodge/logikal-tools"
+"Bug Tracker" = "https://github.com/MKRodge/logikal-tools/issues"
 
 [tool.pytest.ini_options]
 addopts = "-p no:qt"

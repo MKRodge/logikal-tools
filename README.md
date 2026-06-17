@@ -83,4 +83,4 @@ Apache 2.0 — see [LICENSE](LICENSE).
 ## Contributing
 
 Issues and pull requests welcome at
-[github.com/markrodgersux/logikal-tools](https://github.com/markrodgersux/logikal-tools).
+[github.com/MKRodge/logikal-tools](https://github.com/MKRodge/logikal-tools).
